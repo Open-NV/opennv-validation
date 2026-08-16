@@ -1,0 +1,54 @@
+# Editors and operating systems
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Secrets and local environment
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Go
+backend/opennv-validation
+backend/server
+backend/coverage.out
+backend/coverage.html
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.tox/
+.nox/
+.venv/
+venv/
+dist/
+build/
+.coverage
+coverage.xml
+htmlcov/
+
+# Node and browser tests
+node_modules/
+web/dist/
+web/coverage/
+web/test-results/
+web/playwright-report/
+web/blob-report/
+
+# Runtime state and local evidence
+.cache/
+tmp/
+artifacts/
+*.log
+*.prof
+*.trace

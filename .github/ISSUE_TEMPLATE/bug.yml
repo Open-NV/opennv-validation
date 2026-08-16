@@ -1,0 +1,40 @@
+name: Bug report
+description: Report reproducible incorrect behavior using synthetic evidence.
+title: "bug: "
+labels: [bug, needs-triage]
+body:
+  - type: markdown
+    attributes:
+      value: Do not include credentials, production inventory, device output, or security vulnerabilities. Use the private security process for sensitive reports.
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Observed behavior
+      description: What happened, and which component was involved?
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Reproduction
+      description: Provide minimal steps and synthetic inputs.
+    validations:
+      required: true
+  - type: input
+    id: revision
+    attributes:
+      label: OpenNV revision
+      placeholder: Commit SHA or release tag
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Relevant OS, language/runtime versions, backend mode, and browser.

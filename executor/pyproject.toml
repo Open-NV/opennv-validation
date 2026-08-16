@@ -1,0 +1,39 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "opennv-executor"
+version = "0.1.0"
+description = "Bounded Nornir execution worker for OpenNV Validation"
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "Apache-2.0"}
+dependencies = [
+  "fastapi>=0.116,<1",
+  "uvicorn[standard]>=0.35,<1",
+  "pydantic>=2.11,<3",
+  "nornir>=3.5,<4",
+  "nornir-netmiko>=1.0,<2",
+  "nornir-scrapli>=2025.1.30,<2027",
+  "netmiko>=4.6,<5",
+  "scrapli>=2025.1.30,<2027",
+  "PyYAML>=6.0.2,<7"
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8.4,<9", "httpx>=0.28,<1", "ruff>=0.12,<1"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/opennv_executor"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
