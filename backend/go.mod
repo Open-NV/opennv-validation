@@ -2,6 +2,8 @@ module github.com/open-nv/opennv-validation/backend
 
 go 1.25.0
 
+toolchain go1.26.6
+
 require (
 	go.mongodb.org/mongo-driver v1.17.7
 	go.starlark.net v0.0.0-20240725214946-42030a7cedce

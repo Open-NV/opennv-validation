@@ -79,8 +79,8 @@ boundary.
 
 ## Development
 
-Prerequisites are Go 1.25 or newer, Node.js 22, Python 3.11 or newer, and a
-sibling checkout of `outputfsm-packs`. Then run:
+Prerequisites are Go 1.26.6 (or automatic Go toolchain download), Node.js 22,
+Python 3.11 or newer, and a sibling checkout of `outputfsm-packs`. Then run:
 
 ```bash
 make bootstrap

@@ -6,7 +6,7 @@ are sibling directories.
 
 ## Prerequisites
 
-- Go 1.25 or newer
+- Go 1.26.6, or an older Go installation with automatic toolchain download
 - Node.js 22 and npm
 - Python 3.11 or newer
 - Git

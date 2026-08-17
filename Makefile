@@ -1,4 +1,5 @@
 GO ?= go
+GO_TOOLCHAIN ?= $(shell awk '/^toolchain / { print $$2 }' backend/go.mod)
 NPM ?= npm
 SYSTEM_PYTHON ?= python3
 PYTHON ?= executor/.venv/bin/python
@@ -19,10 +20,10 @@ audit-tools:
 backend-check:
 	@files="$$(find backend -type f -name '*.go' -exec gofmt -l {} +)"; \
 		test -z "$$files" || { echo "gofmt required:"; echo "$$files"; exit 1; }
-	cd backend && $(GO) mod verify
-	cd backend && $(GO) vet ./...
-	cd backend && $(GO) test $(GO_TEST_FLAGS) ./...
-	cd backend && mkdir -p .cache && $(GO) build -o .cache/opennv-validation ./cmd/server
+	cd backend && GOTOOLCHAIN=$(GO_TOOLCHAIN) $(GO) mod verify
+	cd backend && GOTOOLCHAIN=$(GO_TOOLCHAIN) $(GO) vet ./...
+	cd backend && GOTOOLCHAIN=$(GO_TOOLCHAIN) $(GO) test $(GO_TEST_FLAGS) ./...
+	cd backend && mkdir -p .cache && GOTOOLCHAIN=$(GO_TOOLCHAIN) $(GO) build -o .cache/opennv-validation ./cmd/server
 
 web-check:
 	cd web && $(NPM) run lint
@@ -47,7 +48,7 @@ web-e2e:
 audit:
 	cd web && $(NPM) audit --audit-level=high
 	$(PYTHON) -m pip_audit ./executor --strict --ignore-vuln PYSEC-2026-2858
-	cd backend && $(GO) run golang.org/x/vuln/cmd/govulncheck@latest ./...
+	cd backend && GOTOOLCHAIN=$(GO_TOOLCHAIN) $(GO) run golang.org/x/vuln/cmd/govulncheck@latest ./...
 
 clean:
 	rm -f backend/opennv-validation backend/server backend/coverage.out backend/coverage.html
