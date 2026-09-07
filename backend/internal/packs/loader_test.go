@@ -88,15 +88,31 @@ func TestAdvancedValidationModesReachEngine(t *testing.T) {
 }
 
 func TestInventoryRepositoryExampleLoads(t *testing.T) {
-	root := filepath.Join("..", "..", "..", "examples", "inventory-repository")
-	source, err := LoadInventorySource(root)
-	if err != nil {
-		t.Fatal(err)
+	examples := []struct {
+		name              string
+		path              []string
+		id                string
+		kind              string
+		authRef           string
+		platformMapping   string
+		managementMapping string
+	}{
+		{name: "netbox", id: "netbox-lab", kind: "netbox", authRef: "env://NETBOX", platformMapping: "platform.slug", managementMapping: "primary_ip4.address"},
+		{name: "nautobot", path: []string{"nautobot"}, id: "nautobot-lab", kind: "nautobot", authRef: "env://NAUTOBOT", platformMapping: "platform.network_driver", managementMapping: "primary_ip4.address"},
 	}
-	if source.ID != "netbox-lab" || source.Kind != "netbox" || source.AuthRef != "env://NETBOX" {
-		t.Fatalf("unexpected source: %#v", source)
-	}
-	if source.FieldMappings["managementAddress"] != "primary_ip4.address" {
-		t.Fatalf("unexpected field mappings: %#v", source.FieldMappings)
+	for _, example := range examples {
+		t.Run(example.name, func(t *testing.T) {
+			parts := append([]string{"..", "..", "..", "examples", "inventory-repository"}, example.path...)
+			source, err := LoadInventorySource(filepath.Join(parts...))
+			if err != nil {
+				t.Fatal(err)
+			}
+			if source.ID != example.id || source.Kind != example.kind || source.AuthRef != example.authRef || source.AuthScheme != "token" {
+				t.Fatalf("unexpected source: %#v", source)
+			}
+			if source.FieldMappings["platform"] != example.platformMapping || source.FieldMappings["managementAddress"] != example.managementMapping {
+				t.Fatalf("unexpected field mappings: %#v", source.FieldMappings)
+			}
+		})
 	}
 }

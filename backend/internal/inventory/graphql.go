@@ -61,6 +61,12 @@ func (s *Service) SaveSource(ctx context.Context, source model.InventorySource) 
 	if source.AuthRef != "" && !refPattern.MatchString(source.AuthRef) {
 		return fmt.Errorf("authRef must use env://NAME")
 	}
+	if source.AuthScheme == "" {
+		source.AuthScheme = "token"
+	}
+	if source.AuthScheme != "token" && source.AuthScheme != "bearer" {
+		return fmt.Errorf("authScheme must be token or bearer")
+	}
 	if source.CreatedAt.IsZero() {
 		source.CreatedAt = time.Now().UTC()
 	}
@@ -90,7 +96,11 @@ func (s *Service) Sync(ctx context.Context, id string) (model.InventorySyncRepor
 		if err != nil {
 			return model.InventorySyncReport{}, err
 		}
-		req.Header.Set("Authorization", "Bearer "+token)
+		scheme := "Token"
+		if source.AuthScheme == "bearer" {
+			scheme = "Bearer"
+		}
+		req.Header.Set("Authorization", scheme+" "+token)
 	}
 	client := s.Client
 	if client == nil {

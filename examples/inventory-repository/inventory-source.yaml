@@ -7,6 +7,7 @@ spec:
   kind: netbox
   endpoint: https://netbox.example.net/graphql/
   auth_ref: env://NETBOX
+  auth_scheme: token
   data_path: data.device_list
   query: |
     query OpenNVInventory {

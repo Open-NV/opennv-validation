@@ -237,6 +237,7 @@ type inventorySourceDefinition struct {
 		FieldMappings  map[string]string `yaml:"field_mappings"`
 		CustomMappings map[string]string `yaml:"custom_mappings"`
 		AuthRef        string            `yaml:"auth_ref"`
+		AuthScheme     string            `yaml:"auth_scheme"`
 	} `yaml:"spec"`
 }
 
@@ -266,6 +267,7 @@ func LoadInventorySource(root string) (model.InventorySource, error) {
 		FieldMappings:  definition.Spec.FieldMappings,
 		CustomMappings: definition.Spec.CustomMappings,
 		AuthRef:        definition.Spec.AuthRef,
+		AuthScheme:     definition.Spec.AuthScheme,
 	}, nil
 }
 

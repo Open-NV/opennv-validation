@@ -227,6 +227,7 @@ type InventorySource struct {
 	FieldMappings  map[string]string `json:"fieldMappings" bson:"fieldMappings"`
 	CustomMappings map[string]string `json:"customMappings,omitempty" bson:"customMappings,omitempty"`
 	AuthRef        string            `json:"authRef,omitempty" bson:"authRef,omitempty"`
+	AuthScheme     string            `json:"authScheme,omitempty" bson:"authScheme,omitempty"`
 	State          string            `json:"state" bson:"state"`
 	LastError      string            `json:"lastError,omitempty" bson:"lastError,omitempty"`
 	LastSync       *time.Time        `json:"lastSync,omitempty" bson:"lastSync,omitempty"`

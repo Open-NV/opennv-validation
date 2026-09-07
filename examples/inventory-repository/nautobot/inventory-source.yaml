@@ -1,0 +1,46 @@
+apiVersion: opennv.io/v1alpha1
+kind: InventorySource
+metadata:
+  id: nautobot-lab
+  name: Nautobot lab
+spec:
+  kind: nautobot
+  endpoint: https://nautobot.example.net/api/graphql/
+  auth_ref: env://NAUTOBOT
+  auth_scheme: token
+  data_path: data.devices
+  query: |
+    query OpenNVInventory {
+      devices {
+        id
+        name
+        primary_ip4 { address }
+        platform { network_driver }
+        role { name }
+        location { name }
+        status { name }
+        software_version { version }
+        device_type {
+          model
+          manufacturer { name }
+        }
+        serial
+        custom_field_data
+      }
+    }
+  variables: {}
+  field_mappings:
+    id: id
+    name: name
+    platform: platform.network_driver
+    managementAddress: primary_ip4.address
+    role: role.name
+    site: location.name
+    status: status.name
+    osVersion: software_version.version
+    imageFile: custom_field_data.image_file
+    vendor: device_type.manufacturer.name
+    model: device_type.model
+    serial: serial
+  custom_mappings:
+    region: custom_field_data.region
